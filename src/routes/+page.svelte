@@ -2,17 +2,44 @@
   import Chart from "#lib/Chart.svelte";
   import { copy } from "#lib/chart.ts";
   import Legend from "#lib/Legend.svelte";
+  import { siteUrl } from "#lib/site.ts";
 
   const posterUrl = `https://github.com/${__REPOSITORY__}/releases/latest/download/sport-genealogy-poster.pdf`;
+  const imageUrl = `${siteUrl}og.png`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: copy.title,
+    url: siteUrl,
+    description: copy.description,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    sameAs: [`https://github.com/${__REPOSITORY__}`],
+  };
+  // The closing tag is split so it cannot end this block.
+  const jsonLdTag = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</${"script"}>`;
 </script>
 
 <svelte:head>
   <title>{copy.title}</title>
+  <link rel="canonical" href={siteUrl}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={siteUrl}>
+  <meta property="og:site_name" content={copy.title}>
   <meta property="og:title" content={copy.title}>
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content={imageUrl}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={copy.title}>
+  <meta name="twitter:card" content="summary_large_image">
   {#if copy.description}
     <meta name="description" content={copy.description}>
     <meta property="og:description" content={copy.description}>
   {/if}
+  {@html jsonLdTag}
 </svelte:head>
 
 <main class="mx-auto max-w-[1500px] px-[clamp(14px,3.5vw,56px)] pb-12">
