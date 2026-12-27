@@ -22,11 +22,7 @@ export interface Copy {
 
 /** The marks the legend explains. */
 export type LegendKey =
-  | "descent"
-  | "influence"
-  | "disputed"
-  | "approx"
-  | "ended";
+  "descent" | "influence" | "disputed" | "approx" | "ended";
 
 /** A group of related sports that shares a color. */
 export interface Family {
