@@ -26,6 +26,7 @@ const { ticks, headings, branchEdges, trunkEdges, marks } = layoutChart({
   margin,
   rowHeight,
   labelSize,
+  presentYear: new Date().getFullYear(),
 });
 
 /** Escape text for use inside SVG markup. */
