@@ -79,7 +79,8 @@
 </script>
 
 {#snippet dotAndLabel(mark: SportMark)}
-  {@const { sport, y, startX, color, years, labelX, labelAnchor } = mark}
+  {const { sport, y, startX, color, years, labelX, labelAnchor } =
+    $derived(mark)}
   <circle
     class={[
       "origin-center transition-transform duration-150 [transform-box:fill-box] motion-reduce:transition-none",
@@ -241,10 +242,20 @@
     </g>
   {/if}
   {#if onselect}
-    {#each layout.marks as { sport, y, startX, years, labelX, labelAnchor, labelWidth } (sport.id)}
-      {@const labelLeft = labelAnchor === "end" ? labelX - labelWidth : labelX}
-      {@const hitLeft = Math.min(startX - 8, labelLeft)}
-      {@const hitRight = Math.max(startX + 8, labelLeft + labelWidth)}
+    {#each layout.marks as {
+      sport,
+      y,
+      startX,
+      years,
+      labelX,
+      labelAnchor,
+      labelWidth,
+    } (sport.id)}
+      {const labelLeft = $derived(
+        labelAnchor === "end" ? labelX - labelWidth : labelX,
+      )}
+      {const hitLeft = $derived(Math.min(startX - 8, labelLeft))}
+      {const hitRight = $derived(Math.max(startX + 8, labelLeft + labelWidth))}
       <!-- biome-ignore lint/a11y/useSemanticElements: SVG has no button element -->
       <rect
         class="cursor-pointer fill-transparent outline-none focus-visible:stroke-ink focus-visible:stroke-[1.5px]"
