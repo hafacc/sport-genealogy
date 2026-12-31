@@ -104,6 +104,8 @@ export interface ChartOptions {
   minTickGap?: number;
   /** right edge that labels are pulled back to stay inside of */
   labelLimit?: number;
+  /** year the time axis ends at and living sports run to */
+  presentYear: number;
 }
 
 /** A year marked on the time axis. */
@@ -182,7 +184,6 @@ export interface ChartLayout {
   marks: SportMark[];
 }
 
-export const presentYear = 2026;
 export const ink = "#1d1b16";
 export const mutedInk = "#6b665b";
 export const paper = "#f6f1e4";
@@ -194,19 +195,21 @@ export const dotRadius = 4;
 // round caps turn each near-zero dash into a dot as wide as a line
 const disputedDash = "0.1 4.8";
 
-// [year, fraction of the plot width]; the 19th century gets most of the room
-const timeStops: [number, number][] = [
-  [-800, 0],
-  [1000, 0.035],
-  [1500, 0.085],
-  [1700, 0.15],
-  [1800, 0.25],
-  [1850, 0.4],
-  [1900, 0.64],
-  [1950, 0.8],
-  [2000, 0.93],
-  [presentYear, 1],
-];
+/** Pair years with their fraction of the plot width; the 1800s get the most room. */
+function timeStops(presentYear: number): [number, number][] {
+  return [
+    [-1700, 0],
+    [1000, 0.035],
+    [1500, 0.085],
+    [1700, 0.15],
+    [1800, 0.25],
+    [1850, 0.4],
+    [1900, 0.64],
+    [1950, 0.8],
+    [2000, 0.93],
+    [presentYear, 1],
+  ];
+}
 const tickYears = [
   1000, 1500, 1600, 1700, 1750, 1800, 1825, 1850, 1875, 1900, 1925, 1950, 1975,
   2000, 2025,
@@ -529,19 +532,21 @@ export function layoutChart(options: ChartOptions): ChartLayout {
     labelSize,
     minTickGap = 0,
     labelLimit,
+    presentYear,
   } = options;
+  const stops = timeStops(presentYear);
 
   /** Map a year to a horizontal position. */
   function xOfYear(year: number): number {
     const plotWidth = width - margin.left - margin.right;
-    const [firstYear] = timeStops[0];
+    const [firstYear] = stops[0];
     const clamped = Math.min(Math.max(year, firstYear), presentYear);
     const upperIndex = Math.max(
       1,
-      timeStops.findIndex(([stopYear]) => stopYear >= clamped),
+      stops.findIndex(([stopYear]) => stopYear >= clamped),
     );
-    const [lowYear, lowFraction] = timeStops[upperIndex - 1];
-    const [highYear, highFraction] = timeStops[upperIndex];
+    const [lowYear, lowFraction] = stops[upperIndex - 1];
+    const [highYear, highFraction] = stops[upperIndex];
     const progress = (clamped - lowYear) / (highYear - lowYear);
     return (
       margin.left +

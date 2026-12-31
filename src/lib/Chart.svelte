@@ -4,6 +4,13 @@
   import SportCard from "./SportCard.svelte";
   import Tree from "./Tree.svelte";
 
+  interface Props {
+    /** year the time axis ends at, fixed when the page is built */
+    presentYear: number;
+  }
+
+  let { presentYear }: Props = $props();
+
   // unknown until the page is running in a browser
   let measuredWidth = $state<number>();
   let selectedId = $state<string | null>(null);
@@ -44,14 +51,15 @@
   {#if measuredWidth}
     <Tree
       width={measuredWidth}
+      {presentYear}
       {selectedId}
       {direction}
       onselect={(id) => (selectedId = id)}
     />
   {:else}
     <!-- drawn ahead of time at two fixed widths; replaced once the real width is known -->
-    <div class="md:hidden"><Tree width={380} /></div>
-    <div class="hidden md:block"><Tree width={1200} /></div>
+    <div class="md:hidden"><Tree width={380} {presentYear} /></div>
+    <div class="hidden md:block"><Tree width={1200} {presentYear} /></div>
   {/if}
 </div>
 {#if selected}

@@ -3,6 +3,9 @@
   import { copy } from "#lib/chart.ts";
   import Legend from "#lib/Legend.svelte";
   import { siteUrl } from "#lib/site.ts";
+  import type { PageProps } from "./$types";
+
+  let { data }: PageProps = $props();
 
   const posterUrl = `https://github.com/${__REPOSITORY__}/releases/latest/download/sport-genealogy-poster.pdf`;
   const imageUrl = `${siteUrl}og.png`;
@@ -71,5 +74,5 @@
     </h1>
     <div class="lg:col-start-2 lg:row-start-2"><Legend /></div>
   </header>
-  <Chart />
+  <Chart presentYear={data.presentYear} />
 </main>

@@ -11,6 +11,8 @@
   interface Props {
     /** width to lay the chart out at, in pixels */
     width: number;
+    /** year the time axis ends at */
+    presentYear: number;
     /** id of the sport whose family line is picked out */
     selectedId?: string | null;
     /** which way the family line is followed from the picked sport */
@@ -21,6 +23,7 @@
 
   let {
     width,
+    presentYear,
     selectedId = null,
     direction = "ancestors",
     onselect,
@@ -43,6 +46,7 @@
       labelSize,
       minTickGap: 38,
       labelLimit: width - 2,
+      presentYear,
     }),
   );
   const marginLeft = 6;
